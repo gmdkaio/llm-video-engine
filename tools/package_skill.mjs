@@ -58,7 +58,8 @@ const bundle = path.join(root, 'dist/linux-x64');
 if (fs.existsSync(path.join(bundle, 'llm-video-engine'))) {
   const tgz = path.join(root, 'dist/linux-x64.tar.xz');
   // Relative paths: GNU tar (Git Bash) reads "C:" as a remote host.
-  execFileSync('tar', ['-cJf', 'linux-x64.tar.xz', '-C', 'linux-x64', 'llm-video-engine', 'llm-video-engine-x86-64', 'llm-video-engine-x86-64-v3', 'ffmpeg', 'ffprobe', 'fonts'], { cwd: path.join(root, 'dist') });
+  // --mode: the artifact download on windows drops the exec bit of the engine builds.
+  execFileSync('tar', ['-cJf', 'linux-x64.tar.xz', '--mode=755', '-C', 'linux-x64', 'llm-video-engine', 'llm-video-engine-x86-64', 'llm-video-engine-x86-64-v3', 'ffmpeg', 'ffprobe', 'fonts'], { cwd: path.join(root, 'dist') });
   entries.push({ name: `${name}/bin/linux-x64.tar.xz`, data: fs.readFileSync(tgz) });
 } else console.warn('warning: dist/linux-x64 not found, building a plan-only skill');
 
