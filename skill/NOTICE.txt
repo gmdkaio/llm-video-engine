@@ -1,0 +1,21 @@
+llm-video-engine skill
+Copyright (c) 2026 Kaio (gmdkaio). MIT License, see LICENSE.
+
+Third-party software in bin/linux-x64.tar.xz:
+
+ffmpeg, ffprobe (FFmpeg n7.1.1, built with libx264, --enable-gpl)
+  These two binaries are licensed under the GNU GPL v2 or later.
+  FFmpeg source: https://git.ffmpeg.org/ffmpeg.git (tag n7.1.1)
+  x264 source:   https://code.videolan.org/videolan/x264.git (branch stable)
+  Build script:  https://github.com/gmdkaio/llm-video-engine/blob/main/.github/workflows/linux-bundle.yml
+  The GPL covers only ffmpeg and ffprobe, which run as separate programs. It does not cover the engine or the skill.
+
+Montserrat font (fonts/Montserrat-VF.ttf)
+  SIL Open Font License 1.1, see fonts/OFL.txt.
+
+Statically linked into the engine:
+  Skia           BSD 3-Clause, Copyright (c) 2011 Google Inc.
+  HarfBuzz       Old MIT license, Copyright the HarfBuzz authors
+  FreeType       FreeType License (FTL), Copyright the FreeType Project (www.freetype.org)
+  nlohmann/json  MIT, Copyright (c) 2013-2025 Niels Lohmann
+  The smaller libraries these pull in (such as libpng and zlib) keep their own permissive licenses.
