@@ -1,5 +1,6 @@
 ---
 name: llm-video-engine
+license: MIT, see LICENSE. Bundled ffmpeg is GPL, see NOTICE.txt
 description: "Turns an HTML presentation deck into a short narrated video summary: audits the deck, proposes the scenes, writes the script and a mute preview video rendered right here with the bundled Linux engine (bin/linux-x64), then (after approval) narrates it with ElevenLabs and embeds the voice. Use when asked for a video summary, a narrated video, or an animated recap of an HTML deck or report."
 ---
 
@@ -38,6 +39,7 @@ labels, numbers and highlighted rows.
 
 ```
 SKILL.md, COMPONENTS.md          this flow and the plan format
+LICENSE, NOTICE.txt              MIT for the skill and engine; third-party licenses of the bundled binaries
 schema/plan.schema.json          the plan contract
 scripts/analyze_deck_static.mjs  deck → analysis.json, inventory.md, logo_N; reads the HTML as text, no browser (tried first)
 scripts/analyze_deck.mjs         the same plus tab_NN.png, grid.jpg and bboxes; needs Chromium (when the static result is not enough)
